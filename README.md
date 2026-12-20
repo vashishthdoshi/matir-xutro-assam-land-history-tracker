@@ -6,4 +6,4 @@ Clickable prototype of the Land Record History Programme for Assam (HIC Policy H
 - **How we propose to achieve it:** system map of existing records and systems, where the new layer fits, stakeholder ownership, phases and success measures.
 
 ## Open and toggle through the prototype
-`https://vashishthdoshi.github.io/PDFs are generated in the browser with jsPDF (loaded from cdnjs)./`.
+`https://vashishthdoshi.github.io/matir-xutro-assam-land-history-tracker/`.
