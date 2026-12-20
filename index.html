@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matir Xutro prototype</title>
+<meta name="claude:search" content="A clickable prototype of a land record history service for revenue officers, tribunals, lenders and landholders. Users pick a role, search a parcel and date, rebuild the record as it stood then, see every change with order numbers and reliability grades, work a verification queue and preview downloadable history statements. A second view maps existing systems, the new layer and who owns each part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f1,#0e1a20);--card:light-dark(#ffffff,#15252d);--ink:light-dark(#13222b,#e6eef0);--mute:light-dark(#5a6a72,#9db0b7);--line:light-dark(#dde3e1,#28404a);--river:light-dark(#0f4c5c,#5fb3c7);--riverbg:light-dark(#0f4c5c,#0b3440);--silt:light-dark(#e07a1f,#f0a254);--a:light-dark(#2e7d4f,#6fcf97);--b:light-dark(#2f5fa8,#7fa8ea);--c:light-dark(#a86a00,#f2c14e);--gap:light-dark(#b3261e,#ff8a80);--soft:light-dark(#eef2f0,#1b2f38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.bn{font-family:"Noto Sans Bengali","Public Sans",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--riverbg);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.brand small{display:block;opacity:.8;font-size:12px}
+.proto{background:#ffffff22;border:1px solid #ffffff44;border-radius:99px;padding:3px 10px;font-size:12px}
+.toggle{margin-left:auto;display:flex;background:#ffffff1a;border-radius:10px;padding:4px}
+.toggle button{border:0;background:none;color:#fff;padding:9px 14px;border-radius:7px;font-weight:600;min-height:40px}
+.toggle button[aria-pressed=true]{background:#fff;color:#0f4c5c}
+</style>
+<header class="top">
+  <div class="brand">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#e07a1f"/><path d="M18 6v12M18 18c-6 2-8 6-9 11M18 18c6 2 8 6 9 11M18 18v12M18 22c-3 1-4 3-5 6M18 22c3 1 4 3 5 6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    <div><b>Matir Xutro <span class="bn" style="font-weight:600">মাটিৰ সূত্ৰ</span></b><small>Land Record History Programme · Assam</small></div>
+  </div>
+  <span class="proto">Prototype made with synthetic data</span>
+  <nav class="toggle" aria-label="View">
+    <button id="tWhat" aria-pressed="true">What we are proposing</button>
+    <button id="tHow" aria-pressed="false">How we propose to achieve it</button>
+  </nav>
+</header>
+
+<style>
+#what{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 64px)}
+aside.side{background:var(--card);border-right:1px solid var(--line);padding:16px}
+aside.side label{font-size:12px;color:var(--mute);display:block;margin-bottom:4px}
+aside.side select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
+.basis{font-size:12px;color:var(--mute);margin:8px 0 16px}
+.nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;margin-bottom:2px;min-height:42px}
+.nav button[aria-current=true]{background:var(--soft);color:var(--river);font-weight:700}
+.nav .cnt{background:var(--silt);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px}
+.ctx{margin-top:18px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+main.panel{padding:20px clamp(14px,3vw,32px);max-width:1180px}
+@media(max-width:860px){#what{grid-template-columns:1fr}aside.side{border-right:0;border-bottom:1px solid var(--line)}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav button{width:auto}}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+h2{font-size:18px;margin:22px 0 10px}
+.lede{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld span{font-size:12px;color:var(--mute)}
+.fld input,.fld select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;min-height:44px}
+.btn{border:0;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600;background:var(--river);color:#fff}
+.btn.ghost{background:none;color:var(--river);border:1px solid var(--river)}
+.btn.warn{background:var(--silt)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--silt);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-size:13px;min-height:36px}
+.g{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;border-radius:6px;font-weight:800;font-size:12px;color:#fff;padding:0 6px}
+.gA{background:var(--a)}.gB{background:var(--b)}.gC{background:var(--c)}.gGap{background:var(--gap)}
+.banner{border-left:4px solid var(--silt);background:var(--soft);padding:10px 12px;border-radius:6px;font-size:13px;margin:12px 0}
+.alert{border-left:4px solid var(--gap);background:color-mix(in srgb,var(--gap) 10%,var(--card));padding:12px;border-radius:6px;margin:12px 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+@media(max-width:980px){.grid2{grid-template-columns:1fr}}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:92px 34px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .d{font-weight:700;font-size:13px}
+.tl .meta{font-size:12px;color:var(--mute)}
+.flag{display:inline-block;font-size:12px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);border-radius:4px;padding:1px 6px;margin-top:4px}
+.flag.r{background:color-mix(in srgb,var(--gap) 18%,transparent)}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{height:14px;border-radius:4px;background:var(--soft);display:flex;overflow:hidden}
+.bar i{display:block;height:100%}
+.empty{color:var(--mute);padding:20px;text-align:center}
+.lnk{border:0;background:none;padding:0;color:var(--river);font-weight:600;text-decoration:underline;cursor:pointer}
+</style>
+
+<section id="what">
+  <aside class="side">
+    <label for="role">Signed in as</label>
+    <select id="role"></select>
+    <div class="basis" id="basis"></div>
+    <div class="nav" id="nav"></div>
+    <div class="ctx">Sandbox village: <b>Rangagora</b><br>Barbari mouza · Lot 4 · Pilot Circle A</div>
+  </aside>
+  <main class="panel" id="panel"></main>
+</section>
+
+<style>
+#how{display:none;max-width:1240px;margin:0 auto;padding:24px clamp(14px,3vw,32px) 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:28px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.05}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1.15fr) 34px minmax(0,1fr);gap:0;align-items:stretch}
+.col h3{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:700}
+.col.new{background:color-mix(in srgb,var(--silt) 10%,transparent);border:2px dashed var(--silt);border-radius:12px;padding:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;width:100%;text-align:left;display:block}
+.box[aria-pressed=true]{outline:3px solid var(--river)}
+.box b{display:block;font-size:14px}
+.box small{color:var(--mute);font-size:12px}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:1px 6px;margin:4px 4px 0 0;background:var(--soft);color:var(--ink)}
+.tag.own{background:var(--river);color:#fff}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:22px}
+@media(max-width:900px){.map{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:30px}}
+.detail{margin-top:16px}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.phases{grid-template-columns:1fr}}
+.phase{border-top:6px solid var(--river)}
+.phase:nth-child(2){border-top-color:var(--silt)}.phase:nth-child(3){border-top-color:var(--a)}
+.causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cause a{color:var(--river);font-weight:600;cursor:pointer}
+</style>
+<section id="how"></section>
+
+<style>
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:20}
+.modal.on{display:flex}
+.sheet{background:#fff;color:#111;width:min(820px,100%);border-radius:6px;box-shadow:0 10px 40px #0006;position:relative}
+.sheetbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 14px;background:#eef0ee;border-radius:6px 6px 0 0;color:#111}
+.paper{padding:36px 44px;position:relative;overflow:hidden;font-size:13px;line-height:1.45}
+.paper h3{font-size:18px;margin:0}
+.paper table{font-size:12px}
+.paper th,.paper td{border:1px solid #ccc;padding:5px 7px}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.wm span{transform:rotate(-30deg);font-size:58px;font-weight:800;color:#b3261e18;white-space:nowrap}
+.qr{width:84px;height:84px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px;border:4px solid #111}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#13222b;color:#fff;padding:10px 16px;border-radius:8px;z-index:30;display:none;max-width:90vw}
+.scan{background:#f3ecd9;border:1px solid #cdbf9b;border-radius:4px;padding:14px;font-family:"Noto Sans Bengali",cursive;color:#2b2312;transform:rotate(-.4deg);box-shadow:inset 0 0 40px #b59b6a55}
+.scan .ln{border-bottom:1px solid #c9b88f;padding:6px 0;font-size:15px}
+.scan .hw{font-family:"Segoe Script","Bradley Hand",cursive;font-size:15px}
+.conf{height:6px;border-radius:3px;background:#ddd;overflow:hidden}.conf i{display:block;height:100%}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<footer style="border-top:1px solid var(--line);padding:14px 20px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between"><span>Matir Xutro · Land Record History Programme, Assam</span><span>Visuals are inspired from real public records</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+/* ---------- synthetic data ---------- */
+const V={name:'Rangagora',mouza:'Barbari',lot:'Lot 4',circle:'Pilot Circle A',district:'Kamrup'};
+const BELT={name:'Rangagora protected block',notified:'1998-03-15',ref:'Notification RSD.SYN/98/12',dags:['122']};
+const P={
+'214':{dag:'214',patta:'18',ulpin:'SYN0RG00214A01',cls:'Agriculture (class IV)',ev:[
+ {d:'1996-04-02',t:'Baseline record (1996 jamabandi)',ref:'Jamabandi 1996, vol. II, p. 6',src:'Scanned register',g:'B',by:'Checked: R. Das · Confirmed: LM T. Bora',h:['Bipul Hazarika','Rupam Hazarika'],a:'3B-1K-12L'},
+ {d:'2005-02-11',t:'Mutation by purchase',ref:'CO order dt 11/02/2005 (remarks note 18)',src:'Dharitree remarks, free text',g:'B',by:'Checked: R. Das · Confirmed: LM T. Bora',h:['Bipul Hazarika','Rupam Hazarika','Nilutpal Saikia'],a:'3B-1K-12L'},
+ {d:'2009-12-01',t:'Mutation by purchase',ref:'Case 41/2009-10',src:'Scanned mutation register',g:'B',by:'Checked: R. Das · Confirmed: SK P. Kalita',h:['Bipul Hazarika','Rupam Hazarika','Nilutpal Saikia','Rashmi Gogoi'],a:'3B-1K-12L',flag:'Not entered in Dharitree until 18-11-2025: a 16-year lag'},
+ {d:'2015-08-20',t:'Mutation by purchase',ref:'CIR-A/2015-16/0087/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Bipul Hazarika','Nilutpal Saikia','Rashmi Gogoi','Jonali Phukan'],a:'3B-1K-12L'},
+ {d:'2018-03-05',t:'Partition',ref:'CIR-A/2017-18/0233/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Bipul Hazarika','Rashmi Gogoi','Jonali Phukan'],a:'2B-4K-2L',note:'0B-2K-10L separated as dag 482, patta 233',child:'482'},
+ {d:'2025-11-18',t:'Correction on ADC letter',ref:'ADC letter RNG/LR/2025/117',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Bipul Hazarika','Rashmi Gogoi','Jonali Phukan'],a:'2B-4K-2L',note:'Records the 2009 mutation (case 41/2009-10) in Dharitree; corrected against the hand-written jamabandi'}]},
+'482':{dag:'482',patta:'233',ulpin:'SYN0RG00482A01',cls:'Agriculture (class IV)',parent:'214',ev:[
+ {d:'2018-03-05',t:'Created by partition of dag 214',ref:'CIR-A/2017-18/0233/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Nilutpal Saikia'],a:'0B-2K-10L'}]},
+'166':{dag:'166',patta:'18',ulpin:'SYN0RG00166A01',cls:'Agriculture (class IV)',ev:[
+ {d:'1996-04-02',t:'Baseline record (1996 jamabandi)',ref:'Jamabandi 1996, vol. II, p. 9',src:'Scanned register',g:'B',by:'Checked: M. Begum · Confirmed: LM T. Bora',h:['Debajit Mahanta','Hiren Kakoti'],a:'2B-3K-8L'},
+ {d:'2001-07-23',t:'Mutation by purchase',ref:'CO order dt 23/07/2001 (remarks note 11)',src:'Scanned mutation register',g:'B',by:'Checked: M. Begum · Confirmed: LM T. Bora',h:['Dikhow Valley School Trust'],a:'2B-3K-8L',flag:'Order of 2001 entered in Dharitree only on 12-10-2015'},
+ {d:'2015-10-12',t:'Late entry of 2001 order',ref:'Remarks entry 26',src:'Dharitree remarks, free text',g:'C',by:'Inferred: entry repeats the 2001 order',h:['Dikhow Valley School Trust'],a:'2B-3K-8L'}]},
+'305':{dag:'305',patta:'18',ulpin:'SYN0RG00305A01',cls:'Agriculture (class III)',children:['305ka','611','618','702','788'],ev:[
+ {d:'1996-04-02',t:'Baseline record (1996 jamabandi)',ref:'Jamabandi 1996, vol. II, p. 12',src:'Scanned register',g:'B',by:'Checked: R. Das · Confirmed: LM T. Bora',h:['Pallab Choudhury','Utpal Choudhury'],a:'5B-2K-4L'},
+ {d:'2003-09-15',t:'Mutation by purchase',ref:'CO order dt 15/09/2003 (remarks notes 21-22)',src:'Dharitree remarks, free text',g:'B',by:'Checked: R. Das · Confirmed: LM T. Bora',h:['Pallab Choudhury','Utpal Choudhury','Manash Baishya','Rajib Basumatary'],a:'5B-2K-4L'},
+ {d:'2011-02-08',t:'Mutation by purchase',ref:'CO order dt 08/02/2011',src:'Dharitree remarks, free text',g:'B',by:'Checked: R. Das · Confirmed: SK P. Kalita',h:['Pallab Choudhury','Utpal Choudhury','Manash Baishya','Rajib Basumatary','Bhaskar Medhi'],a:'5B-2K-4L'},
+ {d:'2013-06-20',t:'Part separated as dag 305ka',ref:'CIR-A/2013-14/0041/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Pallab Choudhury','Utpal Choudhury','Manash Baishya','Rajib Basumatary'],a:'4B-4K-14L',child:'305ka',note:'0B-2K-10L separated as dag 305ka'},
+ {d:'2014-11-03',t:'Mutation by purchase',ref:'CIR-A/2014-15/0158/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Pallab Choudhury','Manash Baishya','Rajib Basumatary','Purabi Talukdar'],a:'4B-4K-14L'},
+ {d:'2021-12-14',t:'Mutation by purchase',ref:'CIR-A/2021-22/1176/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Pallab Choudhury','Manash Baishya','Rajib Basumatary','Purabi Talukdar','Dhruba Lahkar'],a:'4B-4K-14L',flag:'Registration date missing in the record'},
+ {d:'2023-02-17',t:'Partition',ref:'CIR-A/2022-23/1402/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Pallab Choudhury','Rajib Basumatary','Purabi Talukdar','Dhruba Lahkar'],a:'4B-2K-4L',child:'611',note:'0B-2K-10L separated as dag 611, patta 402'},
+ {d:'2023-08-29',t:'Partition',ref:'CIR-A/2023-24/0318/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Pallab Choudhury','Purabi Talukdar','Dhruba Lahkar'],a:'3B-4K-4L',child:'618',note:'0B-3K-0L separated as dag 618, patta 409'},
+ {d:'2024-03-11',t:'Partition',ref:'CIR-A/2023-24/1955/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Pallab Choudhury','Dhruba Lahkar'],a:'3B-0K-4L',child:'702',note:'0B-4K-0L separated as dag 702, patta 455'},
+ {d:'2025-07-22',t:'Partition',ref:'CIR-A/2025-26/0604/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Pallab Choudhury'],a:'2B-2K-14L',child:'788',note:'0B-2K-10L separated as dag 788, patta 517'}]},
+'305ka':{dag:'305ka',patta:'196',ulpin:'SYN0RG0305KA01',cls:'Non-agricultural (residence)',parent:'305',ev:[
+ {d:'2013-06-20',t:'Created from dag 305',ref:'CIR-A/2013-14/0041/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Bhaskar Medhi'],a:'0B-2K-10L'},
+ {d:'2015-01-09',t:'Mutation by purchase',ref:'CIR-A/2014-15/0377/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Arup Bhuyan'],a:'0B-2K-10L'}]},
+'611':{dag:'611',patta:'402',ulpin:'SYN0RG00611A01',cls:'Agriculture (class III)',parent:'305',ev:[
+ {d:'2023-02-17',t:'Created by partition of dag 305',ref:'CIR-A/2022-23/1402/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Manash Baishya'],a:'0B-2K-10L'},
+ {d:'2024-10-07',t:'Mutation by purchase',ref:'CIR-A/2024-25/0921/MUT · Deed 2024/SR-A/2/1876',src:'Dharitree order linked to NGDRS deed',g:'A',by:'Auto-triggered after registration',h:['Sanjay Barman','Mridula Barman'],a:'0B-2K-10L'}]},
+'618':{dag:'618',patta:'409',ulpin:'SYN0RG00618A01',cls:'Agriculture (class III)',parent:'305',ev:[
+ {d:'2023-08-29',t:'Created by partition of dag 305',ref:'CIR-A/2023-24/0318/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Rajib Basumatary'],a:'0B-3K-0L'}]},
+'702':{dag:'702',patta:'455',ulpin:'SYN0RG00702A01',cls:'Agriculture (class III)',parent:'305',ev:[
+ {d:'2024-03-11',t:'Created by partition of dag 305',ref:'CIR-A/2023-24/1955/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Purabi Talukdar'],a:'0B-4K-0L'}]},
+'788':{dag:'788',patta:'517',ulpin:'SYN0RG00788A01',cls:'Agriculture (class III)',parent:'305',ev:[
+ {d:'2025-07-22',t:'Created by partition of dag 305',ref:'CIR-A/2025-26/0604/PART',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Dhruba Lahkar'],a:'0B-2K-10L'}]},
+'91':{dag:'91',patta:'47',ulpin:'SYN0RG00091A01',cls:'Agriculture (class III)',mapArea:'5B-3K-2.6L',ev:[
+ {d:'1996-04-02',t:'Baseline record (1996 jamabandi)',ref:'Jamabandi 1996, vol. III, p. 4',src:'Scanned register',g:'B',by:'Checked: M. Begum · Confirmed: LM T. Bora',h:['Abdul Karim Ahmed','and 23 co-sharers'],a:'3B-4K-10L'},
+ {d:'2020-01-27',t:'Mutation by inheritance',ref:'CIR-A/2019-20/0866/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Abdul Karim Ahmed','and 36 co-sharers'],a:'3B-4K-10L',flag:'Chitha area 3B-4K-10L; Bhunaksha map area 5B-3K-2.6L (map shows 44% more land)'}]},
+'122':{dag:'122',patta:'63',ulpin:'SYN0RG00122A01',cls:'Agriculture (class III)',belt:true,ev:[
+ {d:'1996-04-02',t:'Baseline record (1996 jamabandi)',ref:'Jamabandi 1996, vol. III, p. 7',src:'Scanned register',g:'B',by:'Checked: R. Das · Confirmed: LM T. Bora',h:['Prafulla Brahma'],a:'1B-2K-5L'},
+ {d:'2004-06-17',t:'Transfer by sale',ref:'CO order dt 17/06/2004',src:'Scanned mutation register',g:'B',by:'Checked: R. Das · Confirmed: SK P. Kalita',h:['Ratan Paul'],a:'1B-2K-5L',beltHit:true},
+ {d:'2018-05-30',t:'Mutation by inheritance',ref:'CIR-A/2018-19/0142/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Shila Paul','Bikash Paul'],a:'1B-2K-5L'}]},
+'140':{dag:'140',patta:'71',ulpin:'SYN0RG00140A01',cls:'Agriculture (class IV)',ev:[
+ {d:'1996-04-02',t:'Baseline record (1996 jamabandi)',ref:'Jamabandi 1996, vol. III, p. 10',src:'Scanned register',g:'B',by:'Checked: M. Begum · Confirmed: LM T. Bora',h:['Kishore Deka'],a:'0B-4K-5L'},
+ {d:'1999-01-01',gap:true,to:'2006-03-09',t:'No record found',ref:'Mutation registers 1999 to 2005 not located',src:'—',g:'Gap',by:'—',h:[],a:''},
+ {d:'2006-03-10',t:'Mutation by purchase',ref:'CO order dt 10/03/2006',src:'Scanned mutation register',g:'B',by:'Checked: M. Begum · Confirmed: LM T. Bora',h:['Barnali Rabha'],a:'0B-4K-5L',flag:'Seller named as Anima Sonowal: no record of how she acquired the land'},
+ {d:'2022-04-11',t:'Mutation by inheritance',ref:'CIR-A/2022-23/0029/MUT',src:'Dharitree order',g:'A',by:'Circle Officer order',h:['Barnali Rabha','Partha Rabha'],a:'0B-4K-5L'}]}
+};
+/* map geometry on a 600 x 380 canvas, with validity dates */
+const GEO=[
+ {dag:'214',x:20,y:20,w:170,h:150,from:'1996',to:'2018-03-04'},{dag:'214',x:20,y:20,w:130,h:150,from:'2018-03-05'},{dag:'482',x:150,y:20,w:40,h:150,from:'2018-03-05'},
+ {dag:'166',x:200,y:20,w:150,h:150,from:'1996'},
+ {dag:'305',x:360,y:20,w:220,h:340,from:'1996',to:'2013-06-19'},{dag:'305',x:360,y:20,w:220,h:250,from:'2013-06-20'},{dag:'305ka',x:360,y:270,w:220,h:90,from:'2013-06-20'},
+ {dag:'611',x:360,y:20,w:70,h:120,from:'2023-02-17'},{dag:'618',x:430,y:20,w:70,h:120,from:'2023-08-29'},{dag:'702',x:500,y:20,w:80,h:120,from:'2024-03-11'},{dag:'788',x:360,y:140,w:70,h:130,from:'2025-07-22'},
+ {dag:'91',x:20,y:180,w:170,h:180,from:'1996'},{dag:'122',x:200,y:180,w:80,h:180,from:'1996'},{dag:'140',x:290,y:180,w:60,h:180,from:'1996'}];
+const ROLES={
+ co:{label:'Circle Officer, Pilot Circle A',basis:'Access under s. 7(c), DPDP Act 2023: a function of the State under law.',officer:true,tabs:['search','map','register','disc','dash','audit']},
+ dlt:{label:'District Land Tribunal, Kamrup',basis:'Access under s. 7(c), DPDP Act 2023: adjudication under the Assam District Land Tribunal Act, 2025.',officer:true,tabs:['search','map','register','audit']},
+ staff:{label:'Verification staff (contractual), Circle A',basis:'Works under circle supervision. Checks every draft entry.',officer:false,tabs:['queue','search']},
+ lm:{label:'Lot Mandal, Lot 4',basis:'Confirms entries that record an owner or a transfer.',officer:true,tabs:['lmq','search','map']},
+ lender:{label:'Lender: Sample Rural Bank',basis:'Access only with the pattadar’s recorded consent. Fee: Rs 20 per statement.',officer:false,consent:true,tabs:['search']},
+ pat:{label:'Pattadar: Nilutpal Saikia',basis:'Free access to the history of own land.',officer:false,own:'Nilutpal Saikia',tabs:['mine']}
+};
+const TABS={search:'Rebuild a record',map:'Village map over time',register:'Dag Lineage Register',queue:'Verification queue',lmq:'Confirmation queue',disc:'Discrepancies',dash:'Pilot coverage',audit:'Audit log',mine:'My land'};
+let QUEUE=[
+ {id:'Q-0412',dag:'140',page:'Mutation register 2001, p. 88',owner:true,stage:'check',lines:['মৌজা বৰবাৰী, গাওঁ ৰঙাগড়া — দাগ নং ১৪০','চক্ৰ বিষয়াৰ ১২/১১/২০০১ তাৰিখৰ হুকুম মতে','খৰিদা সূত্ৰে কিশোৰ ডেকাৰ স্থলত','শ্ৰীমতী অণিমা চোণোৱালৰ নামত নামজাৰী কৰা হ’ল ।'],
+  draft:{Date:['2001-11-12',.99],Type:['Mutation by purchase',.97],From:['Kishore Deka',.93],To:['Anima Sonowal',.88],Area:['0B-4K-5L',.995],Order:['CO order dt 12/11/2001',.96]},
+  event:{d:'2001-11-12',t:'Mutation by purchase',ref:'CO order dt 12/11/2001',src:'Scanned mutation register, 2001 p. 88',g:'B',h:['Anima Sonowal'],a:'0B-4K-5L'}},
+ {id:'Q-0413',dag:'214',page:'Chitha 2008, p. 31',owner:false,stage:'check',lines:['দাগ নং ২১৪ — শ্ৰেণী পৰিৱৰ্তন','খেতি (৪) ৰ পৰা খেতি (৪)','লাঃ মঃ চফৰ ২০০৮'],
+  draft:{Date:['2008-11-04',.97],Type:['Land class verified (no change)',.91],Class:['Agriculture (class IV)',.99]},
+  event:{d:'2008-11-04',t:'Land class verified on field tour',ref:'Chitha 2008, p. 31 (LM tour)',src:'Scanned chitha',g:'B',h:null,a:null}},
+ {id:'Q-0414',dag:'305',page:'Mutation register 1999, p. 41',owner:true,stage:'check',lines:['দাগ নং ৩০৫ — ১০/০৬/১৯৯৯','১ কঠা ১০ লেছা মাটি','খৰিদা সূত্ৰে নাম জাৰী'],
+  draft:{Date:['1999-06-10',.98],Type:['Mutation by purchase',.95],To:['Tarun Bezbaruah',.71],Area:['0B-1K-10L',.97],Order:['CO order dt 10/06/1999',.94]},
+  event:{d:'1999-06-10',t:'Mutation by purchase (part)',ref:'CO order dt 10/06/1999',src:'Scanned mutation register, 1999 p. 41',g:'B',h:['Pallab Choudhury','Utpal Choudhury','Tarun Bezbaruah'],a:'5B-2K-4L',flag:'Buyer not shown in later entries: possible unrecorded resale'}}
+];
+let DISC=[
+ {id:'D-01',dag:'91',what:'Map and Chitha disagree on area',detail:'Chitha 3B-4K-10L; Bhunaksha 5B-3K-2.6L (44% more on the map).',status:'Open'},
+ {id:'D-02',dag:'305',what:'Registration date missing',detail:'Order CIR-A/2021-22/1176/MUT has no registration date.',status:'Open'},
+ {id:'D-03',dag:'214',what:'Mutation entered 16 years late',detail:'Case 41/2009-10 (2009) entered in Dharitree on 18-11-2025.',status:'Corrected by CO, 2025'},
+ {id:'D-04',dag:'166',what:'Order entered 14 years late',detail:'CO order of 23/07/2001 first appears in Dharitree on 12-10-2015.',status:'Open'},
+ {id:'D-05',dag:'140',what:'Seven-year gap in the chain',detail:'No mutation register found for 1999 to 2005. Seller in 2006 has no recorded acquisition.',status:'Open'}];
+const AUDIT=[];
+let state={view:'what',role:'co',tab:'search',dag:'305',asOf:'2010-01-01',purpose:'',consent:{}};
+try{const s=JSON.parse(localStorage.getItem('mx-view')||'{}');if(s.view)state.view=s.view;if(s.role&&ROLES[s.role])state.role=s.role}catch(e){}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{const[y,m,dd]=d.split('-');return `${dd}-${m}-${y}`};
+const today=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)};
+const G=g=>`<span class="g g${g}" title="Grade ${g}">${g}</span>`;
+const role=()=>ROLES[state.role];
+const log=(act,dag)=>AUDIT.unshift({t:new Date().toLocaleString(),who:role().label,act,dag,basis:role().basis.split(':')[0]});
+let seq=120;
+function snapshot(p,asOf){
+  const ev=p.ev.filter(e=>!e.gap&&e.h);
+  const first=p.ev[0].d;
+  if(asOf<first)return{none:true,first};
+  const gap=p.ev.find(e=>e.gap&&asOf>=e.d&&asOf<=e.to);
+  if(gap)return{gap};
+  let s=null;for(const e of ev){if(e.d<=asOf)s=e}
+  return{s};
+}
+function chain(p){
+  if(p.ev.some(e=>e.gap))return{ok:false,txt:'Broken: gap '+p.ev.filter(e=>e.gap).map(e=>e.d.slice(0,4)+'–'+e.to.slice(0,4)).join(', ')};
+  if(p.parent){const c=chain(P[p.parent]);return{ok:c.ok,txt:c.ok?'Unbroken to 1996 through parent dag '+p.parent:c.txt}}
+  return p.ev[0].d<='1996-12-31'?{ok:true,txt:'Unbroken to 1996'}:{ok:false,txt:'Starts '+p.ev[0].d.slice(0,4)};
+}
+const grades=p=>{const c={A:0,B:0,C:0,Gap:0};p.ev.forEach(e=>c[e.g]++);return c};
+function current(p){const ev=p.ev.filter(e=>!e.gap&&e.h);return ev[ev.length-1]}
+
+/* ---------- view switch ---------- */
+function setView(v){state.view=v;$('what').style.display=v==='what'?'grid':'none';$('how').style.display=v==='how'?'block':'none';$('tWhat').setAttribute('aria-pressed',v==='what');$('tHow').setAttribute('aria-pressed',v==='how');try{localStorage.setItem('mx-view',JSON.stringify({view:v,role:state.role}))}catch(e){}window.scrollTo(0,0)}
+$('tWhat').onclick=()=>setView('what');$('tHow').onclick=()=>setView('how');
+
+/* ---------- sidebar ---------- */
+$('role').innerHTML=Object.entries(ROLES).map(([k,r])=>`<option value="${k}">${esc(r.label)}</option>`).join('');
+$('role').onchange=e=>{state.role=e.target.value;state.tab=role().tabs[0];try{localStorage.setItem('mx-view',JSON.stringify({view:state.view,role:state.role}))}catch(x){}renderSide();render()};
+function renderSide(){
+  $('role').value=state.role;$('basis').textContent=role().basis;
+  const n={queue:QUEUE.filter(q=>q.stage==='check').length,lmq:QUEUE.filter(q=>q.stage==='confirm').length,disc:DISC.filter(d=>d.status==='Open').length};
+  $('nav').innerHTML=role().tabs.map(t=>`<button data-t="${t}" aria-current="${state.tab===t}">${TABS[t]}${n[t]?`<span class="cnt">${n[t]}</span>`:''}</button>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;renderSide();render()});
+}
+function render(){const f={search:vSearch,map:vMap,register:vRegister,queue:vQueue,lmq:vLmq,disc:vDisc,dash:vDash,audit:vAudit,mine:vMine}[state.tab];$('panel').innerHTML='';f();}
+
+/* ---------- search / statement ---------- */
+const PRESETS=[['305','2010-01-01','Dag 305 as it stood in 2010'],['611','2024-12-31','Dag 611 back through its parent'],['122','1998-03-15','Dag 122 on the date the block was notified'],['91','2026-12-01','Dag 91: map and record disagree'],['140','2002-06-30','Dag 140 inside a gap'],['214','2012-01-01','Dag 214: a 2009 sale entered in 2025']];
+function vSearch(){
+  const r=role();
+  const opts=Object.keys(P).map(k=>`<option value="${k}" ${k===state.dag?'selected':''}>Dag ${esc(k)} · patta ${esc(P[k].patta)}</option>`).join('');
+  $('panel').innerHTML=`<h1>Rebuild a record</h1><p class="lede">Choose a parcel and a date. The service shows the record and map as they stood on that date, every change since, and how reliable each entry is.</p>
+  <div class="card"><form id="sf" class="row">
+   <label class="fld"><span>Village</span><select id="sv" disabled><option>${V.name}, ${V.mouza} mouza</option></select></label>
+   <label class="fld"><span>Dag or ULPIN</span><select id="sd">${opts}</select></label>
+   <label class="fld"><span>As of date</span><input id="sa" type="date" min="1996-01-01" max="${today()}" value="${state.asOf}"></label>
+   <label class="fld" style="flex:1 1 200px"><span>${r.consent?'Loan application number':'Case or file reference'}</span><input id="sp" value="${esc(state.purpose)}" placeholder="${r.consent?'e.g. SRB/AGL/2026/0441':'e.g. DLT/KMR/2026/018'}"></label>
+   <button class="btn" type="submit">Rebuild record</button></form>
+   <div class="chips">${PRESETS.map(p=>`<button class="chip" data-p="${p[0]}|${p[1]}">${p[2]}</button>`).join('')}</div></div>
+  <div id="out"></div>`;
+  $('sf').onsubmit=e=>{e.preventDefault();state.dag=$('sd').value;state.asOf=$('sa').value||state.asOf;state.purpose=$('sp').value;statement()};
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[d,a]=b.dataset.p.split('|');state.dag=d;state.asOf=a;$('sd').value=d;$('sa').value=a;statement()});
+  if(state.ran)statement();
+}
+function statement(){
+  state.ran=true;const r=role(),p=P[state.dag],out=$('out');
+  if(r.consent&&!state.consent[p.dag]){out.innerHTML=`<div class="card" style="margin-top:16px"><h2 style="margin-top:0">Consent needed</h2><p>A lender sees a parcel’s history only with the recorded consent of its current pattadar. The service sends a request to the mobile number seeded in the record of rights.</p>
+   <dl class="kv"><dt>Parcel</dt><dd>Dag ${esc(p.dag)}, patta ${esc(p.patta)}, ${V.name}</dd><dt>Pattadar</dt><dd>${esc(current(p).h[0])}${current(p).h.length>1?' and co-sharers':''}</dd><dt>Mobile</dt><dd>+91 •••••• 4417</dd><dt>Fee</dt><dd>Rs 20 on issue, payable by the lender</dd></dl>
+   <div class="row" style="margin-top:12px"><button class="btn" id="cReq">Send consent request</button></div><div id="cMsg"></div></div>`;
+   $('cReq').onclick=()=>{$('cMsg').innerHTML=`<div class="banner">Request CR-${p.dag}-${++seq} sent by SMS. Waiting for the pattadar to reply.</div><button class="btn ghost" id="cSim">Simulate: pattadar approves</button>`;log('Consent requested',p.dag);
+    $('cSim').onclick=()=>{state.consent[p.dag]='CR-'+p.dag+'-'+seq;log('Consent recorded '+state.consent[p.dag],p.dag);toast('Consent recorded. Rs 20 fee charged on issue.');statement()}};
+   return;}
+  const sn=snapshot(p,state.asOf),c=chain(p),gc=grades(p);
+  log('Rebuilt as of '+fmt(state.asOf),p.dag);
+  let asof='';
+  if(sn.none)asof=`<div class="alert">Dag ${esc(p.dag)} did not exist on ${fmt(state.asOf)}. It was created on ${fmt(sn.first)}${p.parent?` from dag <button class="lnk" data-go="${p.parent}">${p.parent}</button>. Rebuild the parent for that date.`:'.'}</div>`;
+  else if(sn.gap)asof=`<div class="alert"><b>No record found for ${fmt(state.asOf)}.</b> ${esc(sn.gap.ref)}. The chain is broken from ${fmt(sn.gap.d)} to ${fmt(sn.gap.to)}. The service will not guess who held the land.</div>`;
+  else{const s=sn.s;asof=`<table><thead><tr><th>Holder(s)</th><th>Area</th><th>Class</th><th>Basis</th></tr></thead><tbody><tr><td>${s.h.map(esc).join('<br>')}</td><td>${esc(s.a)}</td><td>${esc(p.cls)}</td><td>${G(s.g)} <span class="mono">${esc(s.ref)}</span></td></tr></tbody></table>`;}
+  const since=p.ev.filter(e=>e.d>state.asOf);
+  const beltHit=p.belt&&p.ev.find(e=>e.beltHit);
+  out.innerHTML=`<div class="grid2" style="margin-top:16px"><div class="card">
+   <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div style="font-size:12px;color:var(--mute)">Matir Xutro · history statement preview</div><h2 style="margin:2px 0 4px">Dag ${esc(p.dag)} · patta ${esc(p.patta)} · ${V.name}</h2><div class="mono">ULPIN ${esc(p.ulpin)}</div></div>
+   <button class="btn" id="dl">Preview and download PDF</button></div>
+   <div class="banner">This is not a certified record. The current record of rights in Dharitree, with the map in Bhunaksha, remains the authoritative record under the Assam Land and Revenue Regulation, 1886.</div>
+   <h2>Record as it stood on ${fmt(state.asOf)}</h2>${asof}
+   <h2>Changes since ${fmt(state.asOf)} (${since.length})</h2>
+   ${since.length?`<ol class="tl">${since.map(e=>`<li><div class="d">${fmt(e.d)}${e.gap?'<br>to '+fmt(e.to):''}</div><div>${G(e.g)}</div><div><b>${esc(e.t)}</b>${e.h&&e.h.length?' → '+e.h.map(esc).join(', '):''}<div class="mono">${esc(e.ref)}</div><div class="meta">${esc(e.src)} · ${esc(e.by)}</div>${e.note?`<div class="meta">${esc(e.note)}${e.child?` · <button class="lnk" data-go="${e.child}">open dag ${e.child}</button>`:''}</div>`:''}${e.flag?`<div class="flag ${/lag|late|missing/.test(e.flag)?'':'r'}">${esc(e.flag)}</div>`:''}${e.beltHit&&r.officer?`<div class="flag r">Transfer after the block was notified on ${fmt(BELT.notified)}</div>`:''}</div></li>`).join('')}</ol>`:'<p class="empty">No changes after this date.</p>'}
+  </div><div>
+   <div class="card"><h2 style="margin-top:0">Reliability</h2><dl class="kv"><dt>Chain</dt><dd>${c.ok?'<b style="color:var(--a)">'+esc(c.txt)+'</b>':'<b style="color:var(--gap)">'+esc(c.txt)+'</b>'}</dd><dt>Entries</dt><dd>${Object.entries(gc).filter(x=>x[1]).map(([g,n])=>G(g)+' ×'+n).join(' ')}</dd></dl>
+   <p style="font-size:12px;color:var(--mute);margin:10px 0 0">A: digital order. B: scanned page, checked by named staff; owners and transfers confirmed by an official. C: inferred from entries before and after. Gap: no record found.</p></div>
+   ${r.officer&&p.belt?`<div class="card" style="margin-top:12px"><h2 style="margin-top:0">Protected belt check <span class="tag own">Officers only</span></h2><p>${esc(BELT.name)}, notified ${fmt(BELT.notified)} (${esc(BELT.ref)}).</p>${beltHit?`<div class="alert">1 transfer after notification: ${fmt(beltHit.d)}, ${esc(beltHit.ref)}. Eligibility of the transferee under Chapter X is for the Tribunal to decide.</div><button class="btn warn" id="ref">Prepare referral to District Land Tribunal</button>`:'<p>No transfer after notification.</p>'}</div>`:''}
+   ${p.mapArea?`<div class="card" style="margin-top:12px"><h2 style="margin-top:0">Map and record disagree</h2><p>Chitha area <b>${esc(current(p).a)}</b>; Bhunaksha map area <b>${esc(p.mapArea)}</b>. The service reports this; correction stays with the Circle Officer.</p>${r.officer?'<button class="btn ghost" id="flagco">Flag to Circle Officer</button>':''}</div>`:''}
+   <div class="card" style="margin-top:12px"><h2 style="margin-top:0">Lineage</h2>${lineage(p)}</div>
+  </div></div>`;
+  out.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{state.dag=a.dataset.go;if($('sd'))$('sd').value=state.dag;statement()});
+  $('dl').onclick=()=>pdfStatement(p);
+  if($('ref'))$('ref').onclick=()=>pdfReferral(p,beltHit);
+  if($('flagco'))$('flagco').onclick=()=>{log('Discrepancy flagged to CO',p.dag);toast('Flag sent to the Circle Officer’s inbox. The official record is not changed.')};
+}
+function lineage(p){
+  const root=p.parent?P[p.parent]:p;
+  const kids=root.children||(root.ev.filter(e=>e.child).map(e=>e.child));
+  if(!kids.length&&!p.parent)return '<p style="margin:0;color:var(--mute)">No splits or merges since 1996.</p>';
+  return `<div style="font-size:14px"><b>Dag ${esc(root.dag)}</b>${root===p?' (this parcel)':''}<ul style="margin:6px 0 0;padding-left:18px">${kids.map(k=>{const e=root.ev.find(x=>x.child===k);return `<li><button class="lnk" data-go="${k}">Dag ${esc(k)}</button>${k===p.dag?' (this parcel)':''} · ${e?fmt(e.d):''}</li>`}).join('')}</ul></div>`;
+}
+
+/* ---------- PDF ---------- */
+function stmtId(p){return 'MX-PCA-'+state.asOf.replace(/-/g,'')+'-'+p.dag.toUpperCase()+'-'+String(++seq).padStart(4,'0')}
+function pdfStatement(p){
+  const r=role(),sn=snapshot(p,state.asOf),c=chain(p),id=stmtId(p),since=p.ev.filter(e=>e.d>state.asOf),fee=r.consent?'Rs 20 (paid)':'Nil';
+  const basis=r.consent?'Pattadar consent '+state.consent[p.dag]:r.own?'Own land (free)':'DPDP Act 2023, s. 7(c)';
+  const asRow=sn.none?`<p>Parcel did not exist on this date. Created ${fmt(sn.first)}${p.parent?' from dag '+p.parent:''}.</p>`:sn.gap?`<p><b>No record found</b> for this date (gap ${fmt(sn.gap.d)} to ${fmt(sn.gap.to)}).</p>`:`<table><tr><th>Holder(s)</th><th>Area</th><th>Class</th><th>Grade</th><th>Basis</th></tr><tr><td>${sn.s.h.map(esc).join('<br>')}</td><td>${esc(sn.s.a)}</td><td>${esc(p.cls)}</td><td>${sn.s.g}</td><td>${esc(sn.s.ref)}</td></tr></table>`;
+  $('sheet').innerHTML=`<div class="sheetbar"><b>Preview: ${id}.pdf</b><span><button class="btn" id="pdfgo">Download PDF</button> <button class="btn ghost" id="pdfx">Close</button></span></div>
+  <div class="paper"><div class="wm"><span>NOT A CERTIFIED RECORD</span></div>
+   <div style="display:flex;justify-content:space-between;gap:16px"><div><div style="font-size:11px;letter-spacing:.02em">LAND RECORD HISTORY PROGRAMME · ASSAM (PROTOTYPE)</div><h3>Matir Xutro — Land Record History Statement</h3><div>Statement ${id} · issued ${fmt(today())}</div></div><div class="qr" title="Verification code"></div></div>
+   <hr><table><tr><th>Village</th><td>${V.name}, ${V.mouza} mouza, ${V.lot}</td><th>Circle</th><td>${V.circle}, ${V.district}</td></tr><tr><th>Dag / patta</th><td>${esc(p.dag)} / ${esc(p.patta)}</td><th>ULPIN</th><td>${esc(p.ulpin)}</td></tr><tr><th>As of</th><td>${fmt(state.asOf)}</td><th>Chain</th><td>${esc(c.txt)}</td></tr><tr><th>Issued to</th><td>${esc(r.label)}</td><th>Basis / fee</th><td>${esc(basis)} / ${fee}</td></tr>${state.purpose?`<tr><th>Reference</th><td colspan="3">${esc(state.purpose)}</td></tr>`:''}</table>
+   <p><b>1. Record as it stood on ${fmt(state.asOf)}</b></p>${asRow}
+   <p><b>2. Changes since that date</b></p>${since.length?`<table><tr><th>Date</th><th>Change</th><th>Order / reference</th><th>Holder(s) after</th><th>Grade</th></tr>${since.map(e=>`<tr><td>${fmt(e.d)}</td><td>${esc(e.t)}${e.flag?'<br><i>'+esc(e.flag)+'</i>':''}</td><td>${esc(e.ref)}</td><td>${e.h?e.h.map(esc).join(', '):''}</td><td>${e.g}</td></tr>`).join('')}</table>`:'<p>None.</p>'}
+   <p><b>3. Grades</b> A: digital order. B: scanned and checked by named staff; owners and transfers confirmed by an official. C: inferred. Gap: no record found.</p>
+   <p style="font-size:11px;border-top:1px solid #ccc;padding-top:8px">This statement is not a certified record and does not guarantee title. The current record of rights kept in Dharitree and Bhunaksha under the Assam Land and Revenue Regulation, 1886 remains authoritative. Discrepancies go to the Circle Officer. Prototype made with synthetic data.</p></div>`;
+  $('modal').classList.add('on');$('pdfx').onclick=closeM;
+  $('pdfgo').onclick=()=>{try{const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format:'a4'});let y=50;const L=(t,s=10,b=false)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(s);d.splitTextToSize(t,515).forEach(l=>{if(y>790){d.addPage();y=50}d.text(l,40,y);y+=s+4})};
+   d.setTextColor(235,200,200);d.setFontSize(54);d.text('NOT A CERTIFIED RECORD',80,560,{angle:30});d.setTextColor(0);
+   L('LAND RECORD HISTORY PROGRAMME - ASSAM | Prototype made with synthetic data',8);L('Matir Xutro - Land Record History Statement',16,true);L('Statement '+id+'   Issued '+fmt(today()),9);y+=6;
+   L(`Village ${V.name}, ${V.mouza} mouza, ${V.lot} | ${V.circle}, ${V.district}`);L(`Dag ${p.dag} | Patta ${p.patta} | ULPIN ${p.ulpin} | Class ${p.cls}`);L(`As of ${fmt(state.asOf)} | Chain: ${c.txt}`);L(`Issued to ${r.label} | Basis: ${basis} | Fee: ${fee}`);if(state.purpose)L('Reference: '+state.purpose);y+=8;
+   L('1. Record as it stood on '+fmt(state.asOf),11,true);if(sn.s)L(`Holders: ${sn.s.h.join(', ')} | Area ${sn.s.a} | Grade ${sn.s.g} | ${sn.s.ref}`);else L(sn.gap?'No record found for this date (gap).':'Parcel did not exist on this date.');y+=6;
+   L('2. Changes since that date',11,true);since.forEach(e=>L(`${fmt(e.d)}  [${e.g}]  ${e.t} | ${e.ref}${e.h&&e.h.length?' | '+e.h.join(', '):''}${e.flag?' | NOTE: '+e.flag:''}`,9));if(!since.length)L('None.');y+=6;
+   L('Grades: A digital order; B scanned and checked by named staff, owners and transfers confirmed by an official; C inferred; Gap no record found.',8);y+=6;
+   L('This statement is not a certified record and does not guarantee title. The current record of rights in Dharitree and Bhunaksha under the Assam Land and Revenue Regulation, 1886 remains authoritative.',8);
+   d.save(id+'.pdf');log('Downloaded '+id,p.dag);toast('PDF generated: '+id+'.pdf')}catch(e){toast('Your viewer blocked the download. It works on the GitHub Pages version.')}};
+}
+function pdfReferral(p,e){
+  const id='REF-DLT-'+(++seq);
+  $('sheet').innerHTML=`<div class="sheetbar"><b>Preview: ${id}.pdf</b><span><button class="btn" id="pdfgo">Download PDF</button> <button class="btn ghost" id="pdfx">Close</button></span></div><div class="paper"><div class="wm"><span>DRAFT · PROTOTYPE</span></div>
+  <h3>Referral to the District Land Tribunal, Kamrup</h3><p>Under the Assam District Land Tribunal Act, 2025</p><hr>
+  <p>From: Circle Officer, ${V.circle}<br>Ref: ${id} · ${fmt(today())}</p>
+  <p>The Record History Programme shows that dag ${esc(p.dag)} (patta ${esc(p.patta)}), ${V.name}, lies in ${esc(BELT.name)}, notified on ${fmt(BELT.notified)} (${esc(BELT.ref)}).</p>
+  <p>On ${fmt(e.d)}, by ${esc(e.ref)}, the land was mutated in favour of ${esc(e.h.join(', '))}. Grade of this entry: ${e.g} (${esc(e.by)}).</p>
+  <p>The eligibility of the transferee under Chapter X of the Assam Land and Revenue Regulation, 1886 is referred for the Tribunal’s decision. A Matir Xutro for dag ${esc(p.dag)} as of ${fmt(BELT.notified)} is enclosed.</p><p style="margin-top:40px">Circle Officer (signature)</p></div>`;
+  $('modal').classList.add('on');$('pdfx').onclick=closeM;
+  $('pdfgo').onclick=()=>{try{const{jsPDF}=window.jspdf;const d=new jsPDF();d.setFontSize(14);d.text('Referral to the District Land Tribunal, Kamrup',15,20);d.setFontSize(10);d.text(d.splitTextToSize(`Ref ${id}, ${fmt(today())}. Dag ${p.dag} (patta ${p.patta}), ${V.name}, lies in ${BELT.name}, notified ${fmt(BELT.notified)}. On ${fmt(e.d)} (${e.ref}) the land was mutated to ${e.h.join(', ')}; grade ${e.g}. Eligibility under Chapter X, ALRR 1886, is referred for decision. Prototype made with synthetic data.`,180),15,32);d.save(id+'.pdf');log('Referral '+id,p.dag);toast('Referral generated')}catch(x){toast('Your viewer blocked the download. It works on the GitHub Pages version.')}};
+}
+function closeM(){$('modal').classList.remove('on')}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* ---------- map ---------- */
+function vMap(){
+  const years=[1996,2005,2013,2018,2023,2024,2026];
+  $('panel').innerHTML=`<h1>Village map over time</h1><p class="lede">Each map version is tied to the order that changed it. Move through the years to watch dag 305 split.</p>
+  <div class="card"><label class="fld"><span>Map as of <b id="yl"></b></span><input id="yr" type="range" min="0" max="${years.length-1}" value="${years.length-1}" style="width:100%"></label>
+  <svg id="msv" viewBox="0 0 600 380" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="Village cadastral map"></svg>
+  <p style="font-size:12px;color:var(--mute)">Hatched: protected block (shown to officers only). Dashed outline on dag 44: area shown on the map, larger than the Chitha area. Select a parcel to rebuild it.</p></div>`;
+  const draw=()=>{const y=years[$('yr').value],d=y+'-12-31';$('yl').textContent=y;const off=role().officer;
+   $('msv').innerHTML=`<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#e07a1f" stroke-width="3"/></pattern></defs><rect width="600" height="380" fill="var(--soft)"/>`+
+   GEO.filter(g=>(g.from<=String(y)||g.from<=d)&&(!g.to||g.to>=d)).map(g=>{const fresh=g.from.length>4&&g.from.slice(0,4)==String(y);return `<g data-dag="${g.dag}" style="cursor:pointer"><rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" fill="${fresh?'#f6d7b8':'var(--card)'}" stroke="var(--river)" stroke-width="2"/>${g.dag==='122'&&off?`<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" fill="url(#hatch)" opacity=".35"/>`:''}${g.dag==='91'?`<rect x="${g.x-8}" y="${g.y-6}" width="${g.w+16}" height="${g.h+12}" fill="none" stroke="var(--gap)" stroke-dasharray="6 4"/>`:''}<text x="${g.x+g.w/2}" y="${g.y+(g.dag==='305'?g.h-24:g.h/2)}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${g.dag}</text></g>`}).join('')+
+   `<text x="12" y="372" font-size="11" fill="var(--mute)">Rangagora · sandbox map</text>`;
+   $('msv').querySelectorAll('[data-dag]').forEach(n=>n.onclick=()=>{state.dag=n.dataset.dag;state.asOf=d>today()?today():d;state.tab=role().tabs.includes('search')?'search':state.tab;state.ran=true;renderSide();render()})};
+  $('yr').oninput=draw;draw();
+}
+
+/* ---------- register ---------- */
+function links(){const L=[];Object.values(P).forEach(p=>p.ev.forEach(e=>{if(e.child)L.push({old:p.dag,nw:e.child,d:e.d,ref:e.ref,g:e.g})}));return L.sort((a,b)=>a.d<b.d?1:-1)}
+function vRegister(){
+  const L=links();
+  $('panel').innerHTML=`<h1>Dag Lineage Register</h1><p class="lede">Every link between an old dag number and its new number, kept under the authority of the Circle Officer. Resettlement links are added as old registers are scanned.</p>
+  <div class="card scroll"><table><thead><tr><th>Date</th><th>Old dag</th><th>New dag</th><th>Order</th><th>Grade</th><th>Kept by</th></tr></thead><tbody>${L.map(l=>`<tr><td>${fmt(l.d)}</td><td>${l.old}</td><td><b>${l.nw}</b></td><td class="mono">${esc(l.ref)}</td><td>${G(l.g)}</td><td>CO, ${V.circle}</td></tr>`).join('')}
+  <tr><td>1966 (resettlement)</td><td>old 868</td><td><b>305</b></td><td class="mono">Kamrup resettlement, 1956–66, vol. 4</td><td>${G('C')}</td><td>Awaiting scan of resettlement record</td></tr></tbody></table></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="rx">Download register extract (PDF)</button></div>`;
+  $('rx').onclick=()=>{try{const{jsPDF}=window.jspdf;const d=new jsPDF();d.setFontSize(13);d.text('Dag Lineage Register extract - '+V.name+' (prototype)',14,18);d.setFontSize(9);let y=28;L.forEach(l=>{d.text(`${fmt(l.d)}   ${l.old} -> ${l.nw}   ${l.ref}   [${l.g}]`,14,y);y+=6});d.text('Not a certified record. Prototype made with synthetic data.',14,y+6);d.save('dag-lineage-register-rangagora.pdf');log('Register extract downloaded','all');toast('Register extract generated')}catch(e){toast('Your viewer blocked the download. It works on the GitHub Pages version.')}};
+}
+
+/* ---------- queues ---------- */
+function qCard(q,mode){
+  return `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><b>${q.id} · Dag ${q.dag} · ${esc(q.page)}</b><span class="tag ${q.owner?'own':''}">${q.owner?'Owner or transfer: needs Lot Mandal confirmation':'No owner change: staff check is final'}</span></div>
+  <div class="grid2" style="margin-top:10px"><div class="scan bn" aria-label="Scanned register page">${q.lines.map(l=>`<div class="ln">${esc(l)}</div>`).join('')}<div class="ln hw" style="text-align:right">স্বাক্ষৰ: অস্পষ্ট (লাট মণ্ডল)</div></div>
+  <div><table><tbody>${Object.entries(q.draft).map(([k,[v,c]])=>`<tr><th>${k}</th><td><input data-k="${k}" value="${esc(v)}" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:15px" ${mode==='confirm'?'readonly':''}><div class="conf" title="Model confidence ${Math.round(c*100)}%"><i style="width:${c*100}%;background:${c>=.99?'var(--a)':c>=.9?'var(--c)':'var(--gap)'}"></i></div></td></tr>`).join('')}</tbody></table>
+  <p style="font-size:12px;color:var(--mute)">Bars show model confidence. Below 0.99 on any field, the page gets full review.</p>
+  <div class="row">${mode==='check'?`<button class="btn" data-a="ok" data-q="${q.id}">Checked: matches the page</button><button class="btn ghost" data-a="rej" data-q="${q.id}">Cannot read: send back</button>`:`<button class="btn" data-a="conf" data-q="${q.id}">Confirm entry</button><button class="btn ghost" data-a="rej" data-q="${q.id}">Return to staff</button>`}</div>${q.checkedBy?`<p class="meta" style="font-size:12px;color:var(--mute)">${esc(q.checkedBy)}</p>`:''}</div></div></div>`;
+}
+function bindQ(){document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const q=QUEUE.find(x=>x.id===b.dataset.q);const card=b.closest('.card');card.querySelectorAll('input[data-k]').forEach(i=>{q.draft[i.dataset.k][0]=i.value});
+  if(b.dataset.a==='rej'){q.stage='check';toast(q.id+' returned for re-reading');}
+  else if(b.dataset.a==='ok'){q.checkedBy='Checked by R. Das (verification staff), '+new Date().toLocaleString();if(q.owner){q.stage='confirm';toast(q.id+' checked. Sent to the Lot Mandal for confirmation.')}else{commit(q,q.checkedBy);toast(q.id+' checked and added to the history as grade B.')}}
+  else{commit(q,q.checkedBy+' · Confirmed by LM T. Bora');toast(q.id+' confirmed. Dag '+q.dag+' history updated.')}
+  log('Queue '+b.dataset.a+' '+q.id,q.dag);renderSide();render()})}
+function commit(q,by){q.stage='done';const p=P[q.dag];const e={...q.event,by};e.d=q.draft.Date[0];if(e.h===null){const prev=p.ev.filter(x=>!x.gap&&x.h&&x.d<=e.d).pop();e.h=prev.h;e.a=prev.a}
+  if(q.dag==='140'){p.ev=p.ev.filter(x=>!x.gap);const s=p.ev.find(x=>x.d==='2006-03-10');if(s)delete s.flag;DISC=DISC.map(d=>d.id==='D-05'?{...d,status:'Resolved by scan Q-0412'}:d)}
+  p.ev.push(e);p.ev.sort((a,b)=>a.d<b.d?-1:1)}
+function vQueue(){const L=QUEUE.filter(q=>q.stage==='check');$('panel').innerHTML=`<h1>Verification queue</h1><p class="lede">The model has drafted an entry from each scanned page. Check every field against the page. Entries that record an owner or a transfer go on to the Lot Mandal.</p>${L.length?L.map(q=>qCard(q,'check')).join(''):'<p class="empty">Queue clear. Switch to the Lot Mandal role to confirm owner and transfer entries.</p>'}`;bindQ()}
+function vLmq(){const L=QUEUE.filter(q=>q.stage==='confirm');$('panel').innerHTML=`<h1>Confirmation queue</h1><p class="lede">Entries that record an owner or a transfer, already checked by verification staff. Your confirmation makes them grade B and names you on every statement that uses them.</p>${L.length?L.map(q=>qCard(q,'confirm')).join(''):'<p class="empty">Nothing to confirm. Entries arrive here after verification staff check them.</p>'}`;bindQ()}
+
+/* ---------- discrepancies ---------- */
+function vDisc(){$('panel').innerHTML=`<h1>Discrepancies</h1><p class="lede">Problems the rebuild has found. The Programme never changes the official record: each item goes to the Circle Officer for correction under the Assam Land and Revenue Regulation, 1886.</p><div class="card scroll"><table class="stack"><thead><tr><th>ID</th><th>Dag</th><th>Issue</th><th>Detail</th><th>Status</th><th></th></tr></thead><tbody>${DISC.map(d=>`<tr><td>${d.id}</td><td>${d.dag}</td><td><b>${esc(d.what)}</b></td><td>${esc(d.detail)}</td><td>${esc(d.status)}</td><td>${d.status==='Open'?`<button class="btn ghost" data-d="${d.id}">Open correction case</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{DISC=DISC.map(d=>d.id===b.dataset.d?{...d,status:'Correction case MISC/'+(++seq)+'/2026 opened'}:d);log('Correction case opened '+b.dataset.d,'');renderSide();vDisc();toast('Correction case opened in the Circle Office.')})}
+
+/* ---------- dashboard ---------- */
+function vDash(){const C=[['Pilot Circle A','cleanest records in its district',212,231,86,[61,33,3,3],3.1,'Mutation registers 1999–2005 missing in 14 villages'],['Pilot Circle B','most problems in its district',97,188,58,[38,41,9,12],7.4,'Hand-written registers in Bengali script; 22 villages with damaged maps']];
+ $('panel').innerHTML=`<h1>Pilot coverage</h1><p class="lede">Measures that set the staffing, training and change-management plan before the State-wide phase.</p>
+ <div class="stats"><div class="card stat"><b>98.4%</b><span>Sandbox agreement with 100 cases checked by hand (target 98%, month 3)</span></div><div class="card stat"><b>0</b><span>Chains shown as unbroken where a gap exists</span></div><div class="card stat"><b>4 of 4</b><span>Order formats read: hand-written, free-text remarks, case numbers, ILRMS IDs</span></div></div>
+ ${C.map(c=>`<div class="card" style="margin-top:14px"><h2 style="margin-top:0">${c[0]} <span style="font-weight:400;color:var(--mute);font-size:14px">· ${c[1]}</span></h2><div class="stats"><div class="stat"><b>${c[2]} / ${c[3]}</b><span>villages with a complete Dag Lineage Register</span></div><div class="stat"><b>${c[4]}%</b><span>parcels with an unbroken chain back to 1996</span></div><div class="stat"><b>${c[6]} min</b><span>staff time to confirm one page (median)</span></div></div>
+ <p style="margin:12px 0 4px;font-size:13px">Entry grades</p><div class="bar">${['a','b','c','gap'].map((k,i)=>`<i style="width:${c[5][i]}%;background:var(--${k})" title="${['A','B','C','Gap'][i]} ${c[5][i]}%"></i>`).join('')}</div><p style="font-size:12px;color:var(--mute)">A ${c[5][0]}% · B ${c[5][1]}% · C ${c[5][2]}% · Gap ${c[5][3]}%</p><p style="font-size:13px"><b>Main point of failure:</b> ${esc(c[7])}</p></div>`).join('')}`}
+
+/* ---------- audit ---------- */
+function vAudit(){$('panel').innerHTML=`<h1>Audit log</h1><p class="lede">Every rebuild, download, consent and confirmation is logged with the user’s role and legal basis. Bulk export is not offered.</p><div class="card scroll"><table class="stack"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Dag</th><th>Basis</th></tr></thead><tbody>${AUDIT.length?AUDIT.map(a=>`<tr><td>${esc(a.t)}</td><td>${esc(a.who)}</td><td>${esc(a.act)}</td><td>${esc(a.dag)}</td><td>${esc(a.basis)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No actions yet in this session.</td></tr>'}</tbody></table></div>`}
+
+/* ---------- pattadar ---------- */
+function vMine(){const mine=Object.values(P).filter(p=>current(p).h.includes(role().own));
+ $('panel').innerHTML=`<h1>My land</h1><p class="lede">You can see the full history of land you hold today, free of charge. You will get an SMS whenever a lender asks to see it.</p>${mine.map(p=>`<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><div><b>Dag ${p.dag} · patta ${p.patta}</b><div class="mono">ULPIN ${p.ulpin}</div><div style="font-size:13px;color:var(--mute)">${esc(current(p).a)} · ${esc(p.cls)}${p.parent?` · split from dag ${p.parent} on ${fmt(p.ev[0].d)}`:''}</div></div><button class="btn" data-m="${p.dag}">See history from 1996</button></div></div>`).join('')}
+ <div class="card"><h2 style="margin-top:0">Consent requests</h2><p style="margin:0">None pending. Approve or refuse each request by SMS or here.</p></div><div id="out"></div>`;
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{state.dag=P[b.dataset.m].parent||b.dataset.m;state.asOf='1996-12-31';statement()})}
+
+/* ---------- HOW tab ---------- */
+const NODES={
+ paper:{col:0,t:'Hand-written jamabandi and chitha registers',s:'Circle offices',tags:['Circle Officer'],d:'The paper registers are still treated as the ground truth: officers correct digital entries against them. Every register for a village is scanned in roll-out.'},
+ orders:{col:0,t:'Mutation order files and remarks',s:'Three reference formats since 1989',tags:['Circle Officer'],d:'Orders before 2013 cite only a date; 2013–16 cite case numbers; from 2017 ILRMS IDs and deed numbers.'},
+ reset:{col:0,t:'Resettlement records',s:'District by district, 1956 to today',tags:['Directorate of Land Records'],d:'Resettlement operations renumbered whole districts in different decades. These records are the only link from old dag numbers to new ones.'},
+ mrr:{col:0,t:'Modern Record Rooms',s:'76 of 181 set up in Assam (July 2024)',tags:['Deputy Commissioner'],d:'Facilities for safe preservation, indexing and retrieval of legacy records, funded under DILRMP.'},
+ dhar:{col:1,t:'Dharitree',s:'Record of rights and mutation',tags:['NIC builds','R&DM Department'],d:'Shows the present holder of each parcel. History is kept only as free text in the remarks column.'},
+ bhu:{col:1,t:'Bhunaksha',s:'Cadastral maps and ULPIN',tags:['NIC builds'],d:'Digital village maps. In July 2024 only 58.4% of villages had text records linked to maps.'},
+ ngdrs:{col:1,t:'NGDRS / e-Panjeeyan',s:'Deed registration',tags:['Inspector General of Registration'],d:'Registers deeds and triggers mutation in Dharitree. Recent orders carry deed numbers.'},
+ rccms:{col:1,t:'RCCMS',s:'Revenue court case management',tags:['Revenue courts'],d:'Revenue court cases already run on this system in Assam.'},
+ scan:{col:2,t:'Scan and draft',s:'Every register, village by village',tags:['Contractual staff','Indian OCR platforms'],d:'A computer model built on Indian public language-technology platforms prepares a draft entry from each scanned page.'},
+ verify:{col:2,t:'Check and confirm',s:'Staff check every entry; Lot Mandal or Supervisor Kanungo confirms owners and transfers',tags:['Contractual staff','Lot Mandal / SK'],d:'The binding cost is field staff time, not funds. Contractual verification staff work under circle supervision; official sign-off is reserved for entries that record an owner or a transfer.'},
+ layer:{col:2,t:'Read-only history layer',s:'Each change is a dated version with its order number and issuing office',tags:['Owner: DLRS with ALMIS','NIC builds'],own:true,d:'The Programme rebuilds the history of every parcel in every cadastral village outside Sixth Schedule areas and keeps it in a read-only layer linked to each record. It never changes the official record.'},
+ reg:{col:2,t:'Dag Lineage Register',s:'Every old-to-new dag link',tags:['Kept by Circle Officer'],own:true,d:'Each Circle Officer keeps the register for the circle. It links each old dag number to its new number, after partitions and resettlement.'},
+ dlt:{col:3,t:'District Land Tribunals and revenue courts',s:'First users',tags:['DPDP s. 7(c)'],d:'Tribunals in 11 districts decide alienation in tribal belts and blocks. Each case turns on whether land changed hands after notification.'},
+ co:{col:3,t:'Revenue officers',s:'Circle Officers, Deputy Commissioners',tags:['DPDP s. 7(c)'],d:'Officers use the Programme as a function of the State under law. Protected-belt status is shown to officers only.'},
+ pat:{col:3,t:'Pattadars',s:'Free, own land only',tags:['Free'],d:'Pattadars see the history of their own land free of charge and are told when a lender asks to see it.'},
+ lender:{col:3,t:'Lenders',s:'With the pattadar’s recorded consent',tags:['Rs 20 per statement'],d:'Lenders pay a fee set on the scale of the present Rs 20 fee for a certified copy of a jamabandi. All outside users get the same terms.'}};
+const COLS=['Paper and field (exists)','Digital systems under ILRMS (exist)','Matir Xutro (new)','Who uses it'];
+const ARROWS=['scanned','read-only access','Matir Xutro statements'];
+function renderHow(){
+ const col=i=>`<div class="col ${i===2?'new':''}"><h3>${COLS[i]}</h3>${Object.entries(NODES).filter(([,n])=>n.col===i).map(([k,n])=>`<button class="box" data-n="${k}" aria-pressed="false"><b>${esc(n.t)}</b><small>${esc(n.s)}</small><div>${n.tags.map(t=>`<span class="tag ${n.own&&/Owner|Kept/.test(t)?'own':''}">${esc(t)}</span>`).join('')}</div></button>`).join('')}</div>`;
+ $('how').innerHTML=`<div class="hero"><div><h1>Rebuild the past record of every parcel, once, under the State’s own systems.</h1><p class="lede" style="font-size:17px">Assam’s digital record of rights shows who holds a parcel today. It does not show who held it on an earlier date in a form an officer can use. When an officer needs that, staff search paper registers for days or weeks. Matir Xutro rebuilds that history village by village and keeps it in a read-only layer beside the official record.</p></div>
+  <div class="card"><h2 style="margin-top:0">Four root causes</h2><div class="causes">${[['The system stores only present information','History sits as free text in the remarks column, in three formats.','214'],['Parcel numbers do not stay fixed','Each partition creates new dag numbers; no register links old to new.','305'],['Text records and maps can disagree','A parcel’s map can show far more land than its Chitha.','91'],['No office owns the history','No office has the duty to link old records to new; 394 of 2,718 Lot Mandal posts are vacant.','140']].map(c=>`<div class="cause"><b>${c[0]}</b><div style="font-size:13px;color:var(--mute)">${c[1]}</div><a data-try="${c[2]}">See it in the prototype →</a></div>`).join('')}</div></div></div>
+ <h2>System map: what exists and where Matir Xutro fits</h2><p class="lede">Select any box for who owns it and what it does.</p>
+ <div class="map">${col(0)}<div class="arrow" title="${ARROWS[0]}">→</div>${col(1)}<div class="arrow" title="${ARROWS[1]}">→</div>${col(2)}<div class="arrow" title="${ARROWS[2]}">→</div>${col(3)}</div>
+ <p style="font-size:13px;color:var(--mute)">Paper registers feed the new layer by scanning; Dharitree, Bhunaksha and NGDRS feed it through read-only access. Discrepancies flow back to the Circle Officer for correction; the Programme never writes to the official record.</p>
+ <div class="card detail" id="nd"><b>Select a box above.</b></div>
+ <h2>Who owns what</h2><div class="card scroll"><table class="stack"><thead><tr><th>Role</th><th>Body</th></tr></thead><tbody>${[['Owns the Programme and every Matir Xutro','Directorate of Land Records and Surveys, with the Assam Land Management and Information Society (ALMIS)'],['Keeps the Dag Lineage Register','Each Circle Officer, for the circle'],['Builds the Programme','National Informatics Centre, which built and runs Dharitree and Bhunaksha, through read-only access to both systems'],['Checks every draft entry','Contractual verification staff, under circle supervision'],['Confirms owner and transfer entries','Lot Mandals or Supervisor Kanungos'],['First users','District Land Tribunals and revenue courts'],['Funds it','DILRMP 3.0 (Rs 565.5 crore, 2026–31, fully central), which names the scanning of legacy records as a component']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+ <h2>Three phases</h2><div class="phases">${[['Sandbox','Months 1 to 3','One sample village, using real records in a separate copy; no change reaches the live record.','Build the reader for the three order formats, the Dag Lineage Register and the grades; test them against 100 cases checked by hand.'],['Pilot','Months 4 to 12','Two revenue circles: one in the district with the cleanest records, one in the district with the most problems, chosen on published criteria.','Rebuild every village in both circles; record the form of each register, staff time per page and where the process fails.'],['State-wide','Year 2 to March 2031','All cadastral villages outside the Sixth Schedule areas, district by district.','Full coverage within the DILRMP 3.0 period.']].map(p=>`<div class="card phase"><b style="font-size:18px">${p[0]}</b><div style="color:var(--mute);font-size:13px">${p[1]}</div><p style="font-size:14px">${p[2]}</p><p style="font-size:14px;margin:0"><b>Purpose:</b> ${p[3]}</p></div>`).join('')}</div>
+ <h2>Measuring success</h2><div class="card scroll"><table class="stack"><thead><tr><th>Indicator</th><th>Target</th><th>By</th></tr></thead><tbody><tr><td>Agreement with 100 cases checked by hand (sandbox)</td><td>98%</td><td>Month 3</td></tr><tr><td>Pilot parcels with an unbroken chain back to 1996</td><td>Reported for each circle; sets the State-wide target</td><td>Month 12</td></tr><tr><td>Cadastral villages State-wide with a complete Dag Lineage Register</td><td>25% by the end of year 2; 100% by 31 March 2031</td><td>2031</td></tr></tbody></table></div>
+ <h2>Rules the Programme keeps</h2><div class="grid2"><div class="card"><b>Access</b><p style="margin:6px 0 0">Revenue officers, revenue courts and District Land Tribunals use the Programme under s. 7(c) of the DPDP Act, 2023. Pattadars see their own land free. Lenders need the pattadar’s recorded consent and pay a fee on the scale of the Rs 20 certified-copy fee. All outside users get the same terms. Protected-belt status is shown to officers only.</p></div>
+ <div class="card"><b>Exclusions and trade-offs</b><p style="margin:6px 0 0">Each Matir Xutro states that it is not a certified record. The Programme does not change official records, does not release data in bulk, and excludes Sixth Schedule areas and non-cadastral villages until surveyed. Most of the cost falls in the first years; the binding cost is field staff time, not funds.</p></div></div>
+ <p style="font-size:12px;color:var(--mute);margin-top:24px">Prototype made with synthetic data · HIC Policy Hackathon 2027, Problem Statement 2, Track B</p>`;
+ $('how').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('how').querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const n=NODES[b.dataset.n];$('nd').innerHTML=`<h2 style="margin-top:0">${esc(n.t)}</h2><p style="margin:0 0 8px">${esc(n.d)}</p>${n.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}`});
+ $('how').querySelectorAll('[data-try]').forEach(a=>a.onclick=()=>{state.role='co';state.tab='search';state.dag=a.dataset.try;state.asOf=a.dataset.try==='214'?'2012-01-01':a.dataset.try==='140'?'2002-06-30':a.dataset.try==='305'?'2010-01-01':'2026-12-01';state.ran=true;renderSide();render();setView('what')});
+}
+
+renderHow();renderSide();render();setView(state.view);
+}
+</script>
+</body>
+</html>
